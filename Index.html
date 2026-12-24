@@ -1,0 +1,2502 @@
+```html
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f1318" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ChronicleOS" />
+  <title>ChronicleOS — House Pryor 99 AC Campaign Engine</title>
+  <!-- Inline PWA Manifest via Data URI for zero-build GitHub Pages installability -->
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22ChronicleOS%20%E2%80%94%20House%20Pryor%2099%20AC%22%2C%22short_name%22%3A%22ChronicleOS%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1318%22%2C%22theme_color%22%3A%22%230f1318%22%7D" />
+  <style>
+    /* =========================================================================
+       CITADEL SLATE & PARCHMENT DESIGN TOKENS
+       ========================================================================= */
+    :root {
+      --bg: #0f1318;
+      --bg-elev: #151b22;
+      --card: #181e26;
+      --card-hover: #1f2732;
+      --border: #2a3340;
+      --text: #ece7dd;
+      --text-muted: #9aa5b4;
+      --accent: #d4a853;
+      --accent-dim: rgba(212, 168, 83, 0.16);
+      --accent-text: #0f1318;
+      --danger: #e05d5d;
+      --danger-dim: rgba(224, 93, 93, 0.16);
+      --success: #4fb87a;
+      --success-dim: rgba(79, 184, 122, 0.16);
+      --info: #5aa3e0;
+      --info-dim: rgba(90, 163, 224, 0.16);
+      --warn: #e6a23c;
+      --warn-dim: rgba(230, 162, 60, 0.16);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4efe6;
+      --bg-elev: #ebe4d6;
+      --card: #fdfaf4;
+      --card-hover: #f5efe3;
+      --border: #d8ccb8;
+      --text: #221d17;
+      --text-muted: #685c4e;
+      --accent: #9c6f1e;
+      --accent-dim: rgba(156, 111, 30, 0.14);
+      --accent-text: #ffffff;
+      --danger: #c0392b;
+      --danger-dim: rgba(192, 57, 43, 0.12);
+      --success: #247a48;
+      --success-dim: rgba(36, 122, 72, 0.12);
+      --info: #256ba6;
+      --info-dim: rgba(37, 107, 166, 0.12);
+      --warn: #b87314;
+      --warn-dim: rgba(184, 115, 20, 0.14);
+      --shadow: 0 6px 20px rgba(34, 29, 23, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       APP SHELL (100dvh, STICKY TOP BAR, SCROLLABLE MAIN, FIXED BOTTOM TABS)
+       ========================================================================= */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: calc(10px + var(--safe-top)) 12px 10px 12px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      z-index: 20;
+    }
+
+    .top-left {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .date-line {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pov-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      padding: 4px 10px;
+      min-height: 32px;
+      max-width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pov-pill:active { transform: scale(0.98); }
+    .pov-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      flex: 0 0 auto;
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .icon-btn:active { background: var(--card-hover); }
+
+    .main-viewport {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+
+    .tab-view {
+      display: none;
+      padding: 14px 12px 24px 12px;
+      min-height: 100%;
+    }
+    .tab-view.active { display: block; }
+
+    /* Play tab needs flex column for sticky composer */
+    #tab-play.active {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      height: 100%;
+    }
+
+    .bottom-nav {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 20;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 56px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-btn .nav-icon { font-size: 18px; line-height: 1; }
+    .nav-btn.active { color: var(--accent); }
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 0 0 2px 2px;
+    }
+
+    /* =========================================================================
+       SHARED UI COMPONENTS
+       ========================================================================= */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-gold { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(212,168,83,0.3); }
+    .badge-green { background: var(--success-dim); color: var(--success); }
+    .badge-red { background: var(--danger-dim); color: var(--danger); }
+    .badge-blue { background: var(--info-dim); color: var(--info); }
+    .badge-warn { background: var(--warn-dim); color: var(--warn); }
+    .badge-muted { background: var(--bg-elev); color: var(--text-muted); border: 1px solid var(--border); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .btn-danger {
+      background: var(--danger-dim);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+    .btn-block { width: 100%; }
+
+    input[type="text"], input[type="number"], input[type="password"], select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row-wrap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    .mono { font-family: var(--font-mono); }
+
+    /* =========================================================================
+       PLAY TAB
+       ========================================================================= */
+    .dispatch-banner {
+      background: linear-gradient(135deg, rgba(212,168,83,0.22), rgba(212,168,83,0.08));
+      border-bottom: 1px solid var(--accent);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .dispatch-banner strong { color: var(--accent); font-size: 13px; }
+
+    .story-stream {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 14px 14px 18px 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .scene-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .scene-header {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .scene-prose {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.72;
+      color: var(--text);
+    }
+    .scene-prose p { margin: 0 0 12px 0; }
+    .scene-prose p:last-child { margin-bottom: 0; }
+
+    .player-echo {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--info);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .composer {
+      flex: 0 0 auto;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+    .composer textarea {
+      min-height: 54px;
+      max-height: 120px;
+      resize: none;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+    .composer-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .composer-actions .btn { flex: 1; }
+    .composer-actions .btn-day { flex: 0 0 auto; padding: 0 12px; }
+
+    /* =========================================================================
+       SCENE TAB (CONTEXT COMPILER)
+       ========================================================================= */
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .entity-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      min-height: 36px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .entity-chip .col-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .prompt-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-top: 8px;
+    }
+
+    /* =========================================================================
+       LEDGER TAB (DYNAMIC DATABASES)
+       ========================================================================= */
+    .pill-scroller {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .pill-scroller::-webkit-scrollbar { display: none; }
+
+    .col-pill {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .col-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .col-pill .count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .attr-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .attr-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .attr-key { color: var(--text-muted); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; }
+    .attr-val { color: var(--text); text-align: right; word-break: break-word; }
+
+    .chronicle-list {
+      margin: 8px 0 0 0;
+      padding-left: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .chronicle-list li { margin-bottom: 4px; }
+
+    /* =========================================================================
+       ROLLS TAB
+       ========================================================================= */
+    .roll-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .roll-controls {
+      display: grid;
+      grid-template-columns: 1fr 78px 82px;
+      gap: 8px;
+      align-items: center;
+    }
+    .roll-controls input {
+      padding: 8px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       MODALS & BOTTOM SHEETS
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 0;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .sheet {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90dvh;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      padding-bottom: var(--safe-bottom);
+    }
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+    .sheet-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .sheet-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
+    }
+    .sheet-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      gap: 8px;
+    }
+
+    .patch-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .patch-card.blocked {
+      border-color: var(--danger);
+      background: var(--danger-dim);
+    }
+    .patch-card.warning {
+      border-color: var(--warn);
+    }
+    .patch-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(70px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 100;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- STICKY TOP BAR -->
+  <header class="top-bar">
+    <div class="top-left">
+      <div class="date-line" id="top-date">30th Day, 1st Moon, 99 AC</div>
+      <button class="pov-pill" id="btn-pov-switch" title="Switch Active POV">
+        <span class="dot"></span>
+        <span id="top-pov-label">Harwin of the Barrow-Cross (24)</span>
+        <span style="opacity:0.6;font-size:11px;">▾</span>
+      </button>
+    </div>
+    <button class="icon-btn" id="btn-settings" aria-label="Settings & Backup">⚙️</button>
+  </header>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="main-viewport">
+    <!-- TAB 1: PLAY -->
+    <section id="tab-play" class="tab-view active">
+      <div id="dispatch-banner-slot"></div>
+      <div class="story-stream" id="story-stream"></div>
+      <div class="composer">
+        <textarea id="player-command" placeholder="Enter your POV's words, orders, or action..."></textarea>
+        <div class="composer-actions" id="composer-actions"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SCENE (1-HOP GRAPH CONTEXT COMPILER) -->
+    <section id="tab-scene" class="tab-view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">1-Hop Graph Context Compiler</h2>
+          <span class="badge badge-gold" id="scene-token-est">~0 tokens</span>
+        </div>
+        <div class="row-wrap" style="margin-bottom:8px;">
+          <span class="badge badge-green" id="scene-active-count">0 Active Records</span>
+          <span class="badge badge-red" id="scene-dead-filtered">0 Deceased Filtered</span>
+          <span class="badge badge-blue" id="scene-rolls-badge" style="display:none;">🎲 Rolls Locked</span>
+        </div>
+        <p class="muted" style="margin:0;">
+          Automatically pulls only living characters at the current location, 1-hop linked records across <strong>all</strong> databases, and any entity mentioned in your command box. Ages are computed live.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Injected Scene Entities</h3>
+        </div>
+        <div class="chip-list" id="scene-entity-chips"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Compiled Prompt Preview</h3>
+          <button class="btn btn-sm" id="btn-toggle-prompt">Show Raw</button>
+        </div>
+        <div id="prompt-preview-wrap" style="display:none;">
+          <pre class="prompt-preview" id="prompt-preview-text"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LEDGER (DYNAMIC DATABASES) -->
+    <section id="tab-ledger" class="tab-view">
+      <!-- Compact Coin Converter -->
+      <div class="card" style="padding:10px 12px;">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+          <span class="mono" style="font-size:12px;color:var(--accent);font-weight:700;">COIN CONVERTER (1 ss = 8 cs)</span>
+          <span class="mono" id="coin-result" style="font-size:13px;font-weight:700;">1,321 ss, 0.00 cs</span>
+        </div>
+        <div class="row">
+          <input type="number" id="coin-ss" placeholder="Stags (ss)" value="1321" step="1" />
+          <input type="number" id="coin-cs" placeholder="Coppers (cs)" value="0" step="0.5" />
+          <button class="btn btn-sm" id="btn-coin-norm">Norm</button>
+        </div>
+      </div>
+
+      <!-- Collection Registry Pills -->
+      <div class="pill-scroller" id="collection-pills"></div>
+
+      <!-- Search + Add Record -->
+      <div class="row" style="margin-bottom:12px;">
+        <input type="text" id="ledger-search" placeholder="Search current database..." />
+        <button class="btn btn-primary" id="btn-add-record">+ Record</button>
+      </div>
+
+      <!-- Vertical Record Cards -->
+      <div id="ledger-cards"></div>
+    </section>
+
+    <!-- TAB 4: ROLLS (1d100 ACTUARIAL & COMBAT ENGINE) -->
+    <section id="tab-rolls" class="tab-view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">1d100 Actuarial & Combat Engine</h2>
+          <button class="btn btn-sm btn-primary" id="btn-lock-rolls">Lock to Prompt: OFF</button>
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <button class="btn btn-sm" id="btn-preset-mortality" style="flex:1;">Section VII (50+)</button>
+          <button class="btn btn-sm" id="btn-preset-custom" style="flex:1;">Custom / Combat</button>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary btn-sm" id="btn-roll-all" style="flex:1;">🎲 Roll All 1d100</button>
+          <button class="btn btn-sm" id="btn-clear-rolls">Clear</button>
+          <button class="btn btn-sm" id="btn-add-custom-roll" style="display:none;">+ Row</button>
+        </div>
+      </div>
+
+      <div id="rolls-list"></div>
+    </section>
+  </main>
+
+  <!-- FIXED 4-TAB BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="play"><span class="nav-icon">📜</span><span>Play</span></button>
+    <button class="nav-btn" data-tab="scene"><span class="nav-icon">🧭</span><span>Scene</span></button>
+    <button class="nav-btn" data-tab="ledger"><span class="nav-icon">📚</span><span>Ledger</span></button>
+    <button class="nav-btn" data-tab="rolls"><span class="nav-icon">🎲</span><span>Rolls</span></button>
+  </nav>
+</div>
+
+<!-- =========================================================================
+     MODALS & BOTTOM SHEETS
+     ========================================================================= -->
+
+<!-- POV Switcher Sheet -->
+<div class="modal-backdrop" id="modal-pov">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h3 class="sheet-title">Switch Active POV</h3>
+      <button class="btn btn-sm" data-close="modal-pov">Close</button>
+    </div>
+    <div class="sheet-body" id="pov-list"></div>
+  </div>
+</div>
+
+<!-- Import AI Reply Sheet -->
+<div class="modal-backdrop" id="modal-import">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h3 class="sheet-title">Import AI Reply</h3>
+      <button class="btn btn-sm" data-close="modal-import">Close</button>
+    </div>
+    <div class="sheet-body">
+      <p class="muted" style="margin-top:0;">
+        Paste the AI narrator's reply containing clean prose plus a <span class="mono">```json { "ops": [...] } ```</span> state patch.
+      </p>
+      <textarea id="import-raw-text" rows="10" placeholder="Paste AI response here..."></textarea>
+      <div style="margin-top:10px;">
+        <button class="btn btn-sm btn-block" id="btn-load-demo-patch">✨ Load Demo Dynamic Patch (Tests CREATE_COLLECTION + Resurrection Block)</button>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn btn-primary btn-block" id="btn-parse-reply">Parse &amp; Review Ledger Patch</button>
+    </div>
+  </div>
+</div>
+
+<!-- Visual Patch Approval Drawer -->
+<div class="modal-backdrop" id="modal-patch">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h3 class="sheet-title">Visual Patch Approval</h3>
+      <button class="btn btn-sm" data-close="modal-patch">Cancel</button>
+    </div>
+    <div class="sheet-body">
+      <div id="patch-prose-preview" class="card" style="max-height:140px;overflow-y:auto;font-family:var(--font-serif);font-size:14px;"></div>
+      <div id="patch-ops-list"></div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn btn-primary btn-block" id="btn-commit-patch">Commit Approved Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- New Database Collection Sheet -->
+<div class="modal-backdrop" id="modal-new-db">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h3 class="sheet-title">Create New Database</h3>
+      <button class="btn btn-sm" data-close="modal-new-db">Close</button>
+    </div>
+    <div class="sheet-body">
+      <div style="margin-bottom:10px;">
+        <label class="field-label">Collection Key (lowercase, no spaces)</label>
+        <input type="text" id="new-db-key" placeholder="e.g. houses, fleets, dragons" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="field-label">Display Name</label>
+        <input type="text" id="new-db-name" placeholder="e.g. Noble Houses" />
+      </div>
+      <div>
+        <label class="field-label">Default Fields (comma-separated)</label>
+        <input type="text" id="new-db-fields" placeholder="e.g. seat, lord_id, standing_forces, policy" />
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn btn-primary btn-block" id="btn-save-new-db">Create Database</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Record Sheet -->
+<div class="modal-backdrop" id="modal-record">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h3 class="sheet-title" id="record-modal-title">New Record</h3>
+      <button class="btn btn-sm" data-close="modal-record">Close</button>
+    </div>
+    <div class="sheet-body">
+      <input type="hidden" id="rec-edit-id" />
+      <div style="margin-bottom:10px;">
+        <label class="field-label">Name</label>
+        <input type="text" id="rec-name" placeholder="Record name" />
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <div style="flex:1;">
+          <label class="field-label">Status</label>
+          <select id="rec-status">
+            <option value="ALIVE">ALIVE / ACTIVE</option>
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="DECEASED">DECEASED</option>
+            <option value="ARCHIVED">ARCHIVED</option>
+          </select>
+        </div>
+        <div style="flex:1;" id="rec-birth-wrap">
+          <label class="field-label">Birth Year (AC)</label>
+          <input type="number" id="rec-birth-year" placeholder="e.g. 75" />
+        </div>
+      </div>
+      <div style="margin-bottom:10px;" id="rec-loc-wrap">
+        <label class="field-label">Location</label>
+        <select id="rec-location"></select>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="field-label">Attributes (key: value per line)</label>
+        <textarea id="rec-attrs" rows="5" placeholder="rank: Knight Bachelor&#10;seat: Claw Isle"></textarea>
+      </div>
+      <div>
+        <label class="field-label">Add Chronicle Entry (optional)</label>
+        <input type="text" id="rec-chronicle-add" placeholder="e.g. 99 AC: Sworn to the Watch..." />
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn btn-primary btn-block" id="btn-save-record">Save Record</button>
+    </div>
+  </div>
+</div>
+
+<!-- Settings & Backup Sheet -->
+<div class="modal-backdrop" id="modal-settings">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h3 class="sheet-title">Settings, Codex &amp; Backup</h3>
+      <button class="btn btn-sm" data-close="modal-settings">Close</button>
+    </div>
+    <div class="sheet-body">
+      <div class="card">
+        <label class="field-label">AI Connection Mode</label>
+        <select id="set-ai-mode" style="margin-bottom:10px;">
+          <option value="clipboard">Clipboard Bridge ($0 — Copy/Paste to any AI Chat)</option>
+          <option value="gemini">Direct Gemini API (One-Tap Turns)</option>
+        </select>
+        <div id="gemini-settings-box" style="display:none;">
+          <label class="field-label">Gemini API Key (Stored Locally Only)</label>
+          <input type="password" id="set-api-key" placeholder="AIza..." style="margin-bottom:8px;" />
+          <label class="field-label">Model</label>
+          <select id="set-api-model">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Fast &amp; Low Cost)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Prose)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="field-label">Appearance</label>
+        <button class="btn btn-block" id="btn-toggle-theme">Toggle Light Parchment / Citadel Slate</button>
+      </div>
+
+      <div class="card">
+        <label class="field-label">In-App Codex Rules (Injected Every Turn)</label>
+        <textarea id="set-codex-rules" rows="6"></textarea>
+      </div>
+
+      <div class="card">
+        <label class="field-label">Campaign Saves &amp; Audits</label>
+        <div class="row" style="margin-bottom:8px;">
+          <button class="btn btn-sm" id="btn-export-json" style="flex:1;">Export JSON</button>
+          <button class="btn btn-sm" id="btn-import-json-trigger" style="flex:1;">Import JSON</button>
+          <input type="file" id="import-json-file" accept=".json" style="display:none;" />
+        </div>
+        <button class="btn btn-sm btn-block" id="btn-export-md" style="margin-bottom:8px;">Export Readable Markdown Audit</button>
+        <button class="btn btn-sm btn-danger btn-block" id="btn-reset-ask">Reset to 99 AC Baseline</button>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn btn-primary btn-block" id="btn-save-settings">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Confirmation Modal (No native confirm/alert) -->
+<div class="modal-backdrop" id="modal-confirm">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h3 class="sheet-title" id="confirm-title">Confirm Action</h3>
+    </div>
+    <div class="sheet-body">
+      <p id="confirm-msg" style="margin:0;"></p>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn" id="btn-confirm-cancel" style="flex:1;">Cancel</button>
+      <button class="btn btn-danger" id="btn-confirm-ok" style="flex:1;">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================================
+   CHRONICLEOS — HOUSE PRYOR 99 AC CAMPAIGN ENGINE (ZERO-BUILD VANILLA JS)
+   ============================================================================ */
+(function () {
+  "use strict";
+
+  const DB_NAME = "ChronicleOS_HousePryor_DB";
+  const DB_STORE = "state_store";
+  const STATE_KEY = "campaign_state_v1";
+  const SETTINGS_KEY = "chronicleos_settings_v1";
+
+  /* --------------------------------------------------------------------------
+     1. DEFAULT CODEX RULES & 99 AC PRE-SEEDED ENTITY-GRAPH STATE
+     -------------------------------------------------------------------------- */
+  const DEFAULT_CODEX = `HOUSE PRYOR CAMPAIGN CODEX:
+1. Strict 3rd-person limited POV through the active POV character only. Enforce diegetic Fog of War (no omniscient realm reports).
+2. Open every scene with exact header: > [Day] Day, [Month] Moon, [Year] AC — [POV Name]
+3. Diegetic Age Notation: Render every named character's current chronological age in parentheses on first mention (e.g., Harwin of the Barrow-Cross (24)).
+4. Write clean, novelistic prose without bullets, tables, or mid-narrative bolding.
+5. Zero plot armor. Respect all locked 1d100 rolls verbatim. Advance one isolated event at a time and halt at crossroads.
+6. After the prose, append a strict JSON State Patch block (\`\`\`json { "ops": [...] } \`\`\`) recording ONLY changes from this turn. Reuse existing collections; emit CREATE_COLLECTION only when a new category (e.g. "houses") is needed.`;
+
+  function createBaselineState() {
+    return {
+      date: { year: 99, moon: 1, day: 30 },
+      activePovId: "char_harwin",
+      collections: {
+        characters: {
+          key: "characters",
+          display_name: "Characters",
+          default_fields: ["rank", "conditions", "locked_voice", "milestones"],
+          records: {
+            char_harwin: {
+              id: "char_harwin", name: "Harwin of the Barrow-Cross", status: "ALIVE",
+              birth: { year: 75, moon: 1, day: 1 }, location_id: "loc_crossroads_spring", pov: true,
+              attributes: {
+                rank: "Proprietor & Copyholder",
+                locked_voice: "Practical, observant innkeeper and merchant; calm under pressure, protective of his household.",
+                milestones: "Built The Crossroads Spring into a debt-free 120-seat inn, bathhouse, and courtesan gallery. | 99 AC 1st Moon: Completed 4 of 6 winter works; collected 79 ss 6 cs from Steward Oswin."
+              },
+              chronicle: ["99 AC, 1st Moon, Day 30: Squared First Moon books with Steward Oswin and Master-Wright Ned."]
+            },
+            char_lynesse: {
+              id: "char_lynesse", name: "Lynesse", status: "ALIVE",
+              birth: { year: 74, moon: 1, day: 1 }, location_id: "loc_crossroads_spring", pov: false,
+              attributes: {
+                rank: "Gallery Co-Lead & Partner",
+                conditions: "Pregnant (7th Moon)",
+                locked_voice: "Warm, poised Lysene partner; golden curls, sea-green eyes."
+              },
+              chronicle: ["99 AC, 1st Moon: Entering 7th moon of pregnancy; knitting wool by the dining hall hearth."]
+            },
+            char_sabina: {
+              id: "char_sabina", name: "Sabina", status: "ALIVE",
+              birth: { year: 72, moon: 1, day: 1 }, location_id: "loc_crossroads_spring", pov: false,
+              attributes: {
+                rank: "Gallery Co-Lead & Partner",
+                conditions: "Pregnant (2nd Moon)",
+                locked_voice: "Velvety cadence, dark-amber eyes, sharp practical wit."
+              },
+              chronicle: ["99 AC, 1st Moon: Co-leading the independent second-floor gallery."]
+            },
+            char_serra: {
+              id: "char_serra", name: "Mistress Serra of Myr", status: "ALIVE",
+              birth: { year: 59, moon: 1, day: 1 }, location_id: "loc_crossroads_spring", pov: false,
+              attributes: { rank: "Bath Master & Still-Room Overseer" },
+              chronicle: ["99 AC, 1st Moon: Fired the second tin-lined copper alembic in the expanded still-room."]
+            },
+            char_hobbard: {
+              id: "char_hobbard", name: "Hobbard Red-Beard", status: "ALIVE",
+              birth: { year: 66, moon: 1, day: 1 }, location_id: "loc_crossroads_spring", pov: false,
+              attributes: { rank: "Watch Captain (Gannet Legion Veteran)" },
+              chronicle: ["99 AC, 1st Moon: Lit the wrought-iron cresset beacon along the covered northern sentry-walk."]
+            },
+            char_oswin: {
+              id: "char_oswin", name: "Steward Oswin", status: "ALIVE",
+              birth: { year: 54, moon: 1, day: 1 }, location_id: "loc_crossroads_spring", pov: false,
+              attributes: { rank: "Steward of Penbarrow" },
+              chronicle: ["99 AC, 1st Moon, Day 30: Delivered 79 ss 6 cs in assayed coin to settle Penbarrow tallies."]
+            },
+            char_alysanne: {
+              id: "char_alysanne", name: "Lady Alysanne Pryor", status: "ALIVE",
+              birth: { year: 82, moon: 1, day: 1 }, location_id: "loc_gannets_haven", pov: true,
+              attributes: {
+                rank: "Dragonrider (Grey Ghost)",
+                locked_voice: "Patient, steady, unhurried with Grey Ghost; dark-blonde braids.",
+                milestones: "99 AC: Testing prototype twin-hull catamaran dragon-barge inside Massey Sound bight."
+              },
+              chronicle: ["99 AC, 1st Moon: Conditioning Grey Ghost to the fire-brick barge deck at Gannet's Haven."]
+            },
+            char_robyn: {
+              id: "char_robyn", name: "Flag Captain Ser Robyn of the Wash", status: "ALIVE",
+              birth: { year: 37, moon: 1, day: 1 }, location_id: "loc_gannets_haven", pov: false,
+              attributes: {
+                rank: "Flag Captain of the Fleet",
+                conditions: "Iron hook hand",
+                locked_voice: "Salt-weathered veteran sailor, brisk and direct."
+              },
+              chronicle: ["99 AC, 1st Moon: Driving double shipyard gangs on the North Spit catamaran dragon-barges."]
+            },
+            char_benn: {
+              id: "char_benn", name: "Benn of the Haven", status: "ALIVE",
+              birth: { year: 82, moon: 1, day: 1 }, location_id: "loc_gannets_haven", pov: false,
+              attributes: { rank: "Squire" },
+              chronicle: ["99 AC, 1st Moon: Assisting Lady Alysanne with silverfin baskets on the jetty."]
+            },
+            char_lucas: {
+              id: "char_lucas", name: "Lord Lucas Pryor", status: "ALIVE",
+              birth: { year: 40, moon: 1, day: 1 }, location_id: "loc_gulls_roost", pov: true,
+              attributes: {
+                rank: "High Warden of Massey's Hook & High Admiral",
+                locked_voice: "Flat marcher rasp, pragmatic builder; carries nephrite-headed walking stave.",
+                milestones: "Promulgated the 1,610,000 ss Eighteenth Five-Year Plan (96-100 AC) with zero debt."
+              },
+              chronicle: ["99 AC, 1st Moon: Reviewing fleet manifests and Eighteenth Plan capex draws at Gull's Roost."]
+            },
+            char_moribald: {
+              id: "char_moribald", name: "Master Moribald", status: "ALIVE",
+              birth: { year: 47, moon: 1, day: 1 }, location_id: "loc_gulls_roost", pov: false,
+              attributes: {
+                rank: "Chief Demesne Comptroller",
+                locked_voice: "Precise accountant wearing quartz spectacles."
+              },
+              chronicle: ["99 AC, 1st Moon: Auditing Account No. 4,119 compounding and commercial carrying rolls."]
+            },
+            char_steffon: {
+              id: "char_steffon", name: "Provost-General Ser Steffon Pryor", status: "ALIVE",
+              birth: { year: 43, moon: 1, day: 1 }, location_id: "loc_gulls_roost", pov: false,
+              attributes: { rank: "Master Sapper & Chief Demesne Engineer" },
+              chronicle: ["99 AC, 1st Moon: Doubled mounted courier relays across Massey's Hook for winter."]
+            },
+            char_alan_elder: {
+              id: "char_alan_elder", name: "Alan Pryor the Elder", status: "DECEASED",
+              birth: { year: 4, moon: 1, day: 1 }, death: { year: 85, moon: 1, day: 1 },
+              location_id: "loc_gulls_roost", pov: false,
+              attributes: { rank: "Former Chief Magistrate (Deceased 85 AC)" },
+              chronicle: ["34 AC: Drafted the Assize of the Hearth, Dike, and Quay.", "85 AC: Died at age 81."]
+            },
+            char_aethan_vanguard: {
+              id: "char_aethan_vanguard", name: "Ser Aethan Pryor (The Iron Vanguard)", status: "DECEASED",
+              birth: { year: 10, moon: 10, day: 24 }, death: { year: 86, moon: 1, day: 1 },
+              location_id: "loc_penbarrow", pov: false,
+              attributes: { rank: "1st Baron of Penbarrow & Former Hand (Deceased 86 AC)" },
+              chronicle: ["86 AC: Passed into history at Penbarrow Keep."]
+            }
+          }
+        },
+        locations: {
+          key: "locations",
+          display_name: "Locations",
+          default_fields: ["region", "notes"],
+          records: {
+            loc_crossroads_spring: {
+              id: "loc_crossroads_spring", name: "The Crossroads Spring", status: "ACTIVE",
+              attributes: { region: "Barrow-Cross Turnpike, Massey's Hook", notes: "120-seat inn, Gripstone bathhouse, 10-suite gallery, 40-room staff house." },
+              chronicle: ["99 AC, 1st Moon: 4 of 6 winter works completed; 4 garden-villas under plaster."]
+            },
+            loc_gannets_haven: {
+              id: "loc_gannets_haven", name: "Gannet's Haven", status: "ACTIVE",
+              attributes: { region: "North Spit & Wet-Docks, Massey's Hook", notes: "Primary deep-water port, reverberatory glasshouses, Titan Drydock No. 4." },
+              chronicle: ["99 AC, 1st Moon: Catamaran dragon-barge trials active inside the sheltered bight."]
+            },
+            loc_gulls_roost: {
+              id: "loc_gulls_roost", name: "Citadel of the Gannet", status: "ACTIVE",
+              attributes: { region: "Gull's Roost, Massey's Hook", notes: "High Seat of House Pryor, High Bench solar, Citadel Library." },
+              chronicle: ["99 AC, 1st Moon: Seat of the High Warden and Chief Comptroller."]
+            },
+            loc_penbarrow: {
+              id: "loc_penbarrow", name: "Penbarrow Keep & High Downs", status: "ACTIVE",
+              attributes: { region: "Penbarrow Barony, Massey's Hook", notes: "Cadet Barony seat, Dragon Guard mews, chalk downland pastures." },
+              chronicle: ["99 AC, 1st Moon: Winter dispatch relay chartered south to The Crossroads Spring."]
+            }
+          }
+        },
+        enterprises: {
+          key: "enterprises",
+          display_name: "Enterprises & Works",
+          default_fields: ["liquid_coin", "capacity", "active_works"],
+          records: {
+            ent_crossroads_spring: {
+              id: "ent_crossroads_spring", name: "The Crossroads Spring Inn & Bathhouse", status: "ACTIVE",
+              attributes: {
+                liquid_coin: "1,321 ss, 0.00 cs (1 ss = 8 cs)",
+                stalls: "60 roofed stalls",
+                dining_seats: "120 seats",
+                gallery_suites: "10 (8 leased @ 3 ss 4 cs/wk, 0% house cut)",
+                active_works: "4 walled garden-villas under plaster & slate"
+              },
+              chronicle: ["99 AC, 1st Moon, Day 30: Vault & tills stand at 1,321 ss after Oswin's settlement."]
+            },
+            ent_18th_plan: {
+              id: "ent_18th_plan", name: "Eighteenth Five-Year Plan (96–100 AC)", status: "ACTIVE",
+              attributes: {
+                capex_budget: "1,610,000 ss (zero debt)",
+                commercial_fleet_target: "480 keels",
+                population_target: "750,000 souls",
+                account_4119_99ac: "289,314,293.70 ss @ 6.0%"
+              },
+              chronicle: ["96 AC: Enacted by Lord Lucas Pryor across Warrants I through XII."]
+            }
+          }
+        },
+        charters: {
+          key: "charters",
+          display_name: "Statutes & Charters",
+          default_fields: ["scope", "key_clauses"],
+          records: {
+            ch_statute_37: {
+              id: "ch_statute_37", name: "Statute Thirty-Seven", status: "ACTIVE",
+              attributes: {
+                scope: "Demesne-wide (Massey's Hook)",
+                key_clauses: "Assize of Hearth, Dike & Quay — 1:1 knight-squire parity, 60-month grain autarky, alternating proving cadence."
+              },
+              chronicle: ["Codified under the High Bench of Gull's Roost."]
+            },
+            ch_free_soil: {
+              id: "ch_free_soil", name: "Pryor Free Soil & Innkeeper Chamber Law", status: "ACTIVE",
+              attributes: {
+                scope: "Massey's Hook & All Enclaves",
+                key_clauses: "Zero bondage/pimping; 100% practitioner earnings; flat chamber rent; absolute right of refusal."
+              },
+              chronicle: ["Derived from the Assize of 34 AC and Lysene Covenants."]
+            }
+          }
+        }
+      },
+      links: [
+        { from: "char_harwin", rel: "OWNS", to: "ent_crossroads_spring" },
+        { from: "ent_crossroads_spring", rel: "LOCATED_AT", to: "loc_crossroads_spring" },
+        { from: "ent_crossroads_spring", rel: "GOVERNED_BY", to: "ch_free_soil" },
+        { from: "char_lucas", rel: "ENACTED", to: "ent_18th_plan" },
+        { from: "char_lucas", rel: "ENFORCES", to: "ch_statute_37" },
+        { from: "char_moribald", rel: "AUDITS", to: "ent_18th_plan" },
+        { from: "char_alysanne", rel: "STATIONED_AT", to: "loc_gannets_haven" },
+        { from: "char_robyn", rel: "COMMANDS_YARDS_AT", to: "loc_gannets_haven" }
+      ],
+      dispatches: [],
+      storyLog: [
+        {
+          id: "scene_init_1",
+          type: "scene",
+          header: "> 30th Day, 1st Moon, 99 AC — Harwin of the Barrow-Cross",
+          prose: "By the final afternoon of the First Moon, the bitter black frost had begun to soften into a crisp thaw along the Lowford turnpike. Inside the great dining hall of The Crossroads Spring, the three-panel Myrish sunrise screen cast amber light over the oak trestles as Harwin of the Barrow-Cross (24) swept Steward Oswin's (45) seventy-nine silver stags and six copper stars into his leather ledger-bag.\n\nNear the anthracite hearth, Sabina (27) and Lynesse (25) sat quietly with their knitting needles, Lynesse's belly a prominent curve beneath her crimson shawl as her seventh moon drew near. Outside, four of the six winter works stood broom-clean—smokehouse, drying-loft, second alembic, and Hobbard Red-Beard's (33) northern cresset walk—while masons pressed on toward finishing the four walled garden-villas beside Barrow Brook. Before Oswin buckled his riding cloak, the turnpike gate-bell rang once from the northern arch."
+        }
+      ]
+    };
+  }
+
+  /* --------------------------------------------------------------------------
+     2. INDEXEDDB + LOCALSTORAGE PERSISTENCE
+     -------------------------------------------------------------------------- */
+  let state = null;
+  let settings = {
+    aiMode: "clipboard",
+    apiKey: "",
+    apiModel: "gemini-2.5-flash",
+    theme: "dark",
+    codex: DEFAULT_CODEX
+  };
+  let activeCollectionKey = "characters";
+  let rollMode = "mortality"; // "mortality" | "custom"
+  let lockRollsToPrompt = false;
+  let customRolls = [
+    { id: "cr_1", label: "Point-Blank Salvo / Triage Check", failMax: 15, roll: "" },
+    { id: "cr_2", label: "Squire Valour & Cold Requirement", failMax: 25, roll: "" }
+  ];
+  let mortalityRolls = {}; // char_id -> { mod: 0, roll: "" }
+  let pendingPatch = null;
+
+  function openIDB() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error("No IndexedDB"));
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveState() {
+    try {
+      const db = await openIDB();
+      await new Promise((res, rej) => {
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).put(state, STATE_KEY);
+        tx.oncomplete = res;
+        tx.onerror = rej;
+      });
+    } catch (e) {
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+  }
+
+  async function loadState() {
+    try {
+      const db = await openIDB();
+      const data = await new Promise((res, rej) => {
+        const tx = db.transaction(DB_STORE, "readonly");
+        const req = tx.objectStore(DB_STORE).get(STATE_KEY);
+        req.onsuccess = () => res(req.result);
+        req.onerror = () => rej(req.error);
+      });
+      if (data && data.collections) return data;
+    } catch (e) {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+    }
+    return createBaselineState();
+  }
+
+  function loadSettings() {
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY);
+      if (raw) settings = Object.assign(settings, JSON.parse(raw));
+    } catch (_) {}
+    document.documentElement.setAttribute("data-theme", settings.theme || "dark");
+  }
+
+  function saveSettings() {
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (_) {}
+    document.documentElement.setAttribute("data-theme", settings.theme || "dark");
+  }
+
+  /* --------------------------------------------------------------------------
+     3. UTILITIES (DATE, AGE, TOAST, CLIPBOARD, FUZZY MATCH)
+     -------------------------------------------------------------------------- */
+  function ordinal(n) {
+    const s = ["th", "st", "nd", "rd"], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+
+  function formatDate(d) {
+    return `${ordinal(d.day)} Day, ${ordinal(d.moon)} Moon, ${d.year} AC`;
+  }
+
+  function dateToNum(d) {
+    return d.year * 10000 + d.moon * 100 + d.day;
+  }
+
+  function advanceDateByDays(days) {
+    state.date.day += days;
+    while (state.date.day > 30) {
+      state.date.day -= 30;
+      state.date.moon += 1;
+      if (state.date.moon > 12) {
+        state.date.moon = 1;
+        state.date.year += 1;
+      }
+    }
+  }
+
+  function computeAge(rec) {
+    if (!rec || !rec.birth || typeof rec.birth.year !== "number") return null;
+    if (rec.status === "DECEASED" && rec.death && typeof rec.death.year === "number") {
+      return rec.death.year - rec.birth.year;
+    }
+    return state.date.year - rec.birth.year;
+  }
+
+  function findRecordById(id) {
+    for (const colKey of Object.keys(state.collections)) {
+      const rec = state.collections[colKey].records[id];
+      if (rec) return { colKey, colName: state.collections[colKey].display_name, rec };
+    }
+    return null;
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast("Copied to clipboard!"))
+        .catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("Copied to clipboard!");
+    } catch (_) {
+      showToast("Copy failed — select text in Scene tab.");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function normalizeName(s) {
+    return (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+
+  function findFuzzyCollision(colKey, name) {
+    const col = state.collections[colKey];
+    if (!col) return null;
+    const target = normalizeName(name);
+    if (!target) return null;
+    for (const rec of Object.values(col.records)) {
+      const existing = normalizeName(rec.name);
+      if (existing === target || existing.includes(target) || target.includes(existing)) {
+        return rec;
+      }
+    }
+    return null;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  /* --------------------------------------------------------------------------
+     4. 1-HOP GRAPH CONTEXT COMPILER
+     -------------------------------------------------------------------------- */
+  function compileSceneContext(playerCommand) {
+    const pov = state.collections.characters.records[state.activePovId] || Object.values(state.collections.characters.records)[0];
+    const locId = pov ? pov.location_id : null;
+    const cmdLower = (playerCommand || "").toLowerCase();
+
+    const anchorIds = new Set();
+    if (pov) anchorIds.add(pov.id);
+    if (locId) anchorIds.add(locId);
+
+    let deceasedFiltered = 0;
+    const activeEntities = new Map(); // id -> { colKey, colName, rec }
+
+    // 1. Add all ALIVE characters at current location + any entity mentioned in command
+    for (const [colKey, col] of Object.entries(state.collections)) {
+      for (const rec of Object.values(col.records)) {
+        if (colKey === "characters" && rec.status === "DECEASED") {
+          deceasedFiltered++;
+          continue;
+        }
+        const atSameLoc = colKey === "characters" && locId && rec.location_id === locId;
+        const mentioned = cmdLower.length > 2 && rec.name.toLowerCase().split(" ").some(w => w.length > 3 && cmdLower.includes(w));
+        if (atSameLoc || mentioned || anchorIds.has(rec.id)) {
+          activeEntities.set(rec.id, { colKey, colName: col.display_name, rec });
+          anchorIds.add(rec.id);
+        }
+      }
+    }
+
+    // 2. Walk 1-hop relational links across ALL collections
+    for (const link of state.links) {
+      if (anchorIds.has(link.from) && !activeEntities.has(link.to)) {
+        const found = findRecordById(link.to);
+        if (found && !(found.colKey === "characters" && found.rec.status === "DECEASED")) {
+          activeEntities.set(link.to, found);
+        }
+      } else if (anchorIds.has(link.to) && !activeEntities.has(link.from)) {
+        const found = findRecordById(link.from);
+        if (found && !(found.colKey === "characters" && found.rec.status === "DECEASED")) {
+          activeEntities.set(link.from, found);
+        }
+      }
+    }
+
+    // 3. Build surgical prompt string
+    const registrySummary = Object.values(state.collections)
+      .map(c => `- ${c.key} ("${c.display_name}"): fields [${(c.default_fields || []).join(", ")}]`)
+      .join("\n");
+
+    const entityLines = [];
+    for (const { colKey, rec } of activeEntities.values()) {
+      const age = colKey === "characters" ? computeAge(rec) : null;
+      const ageTag = age !== null ? ` (Age ${age})` : "";
+      const attrs = Object.entries(rec.attributes || {}).map(([k, v]) => `${k}: ${v}`).join("; ");
+      const recent = (rec.chronicle || []).slice(-2).join(" | ");
+      entityLines.push(`[${colKey}:${rec.id}] ${rec.name}${ageTag} [${rec.status}] — ${attrs}${recent ? " | Recent: " + recent : ""}`);
+    }
+
+    const activeLinks = state.links
+      .filter(l => activeEntities.has(l.from) || activeEntities.has(l.to))
+      .map(l => `${l.from} --${l.rel}--> ${l.to}`);
+
+    const recentScenes = state.storyLog.slice(-2)
+      .map(s => s.type === "scene" ? `${s.header}\n${s.prose}` : `[PLAYER]: ${s.text}`)
+      .join("\n\n");
+
+    let lockedRollBlock = "";
+    if (lockRollsToPrompt) {
+      const rows = getVerifiedRollSummary();
+      if (rows.length) {
+        lockedRollBlock = `\nLOCKED 1d100 ROLL OUTCOMES (MANDATORY — OBEY VERBATIM):\n${rows.join("\n")}\n`;
+      }
+    }
+
+    const prompt = `${settings.codex}
+
+CURRENT STATE:
+Date: ${formatDate(state.date)}
+Active POV: ${pov.name} (${computeAge(pov)}) [${pov.id}]
+Current Location: ${locId ? (findRecordById(locId)?.rec.name || locId) : "Unknown"}
+
+EXISTING DATABASE REGISTRY (Reuse these before proposing CREATE_COLLECTION):
+${registrySummary}
+
+ACTIVE SCENE PACKET (1-Hop Graph — ${deceasedFiltered} deceased records excluded):
+${entityLines.join("\n")}
+
+ACTIVE LINKS:
+${activeLinks.join("\n")}
+${lockedRollBlock}
+RECENT CONTEXT:
+${recentScenes}
+
+PLAYER COMMAND:
+${playerCommand || "(Advance to next immediate beat)"}
+
+OUTPUT FORMAT:
+1. Write clean novelistic prose starting with: > ${formatDate(state.date)} — ${pov.name}
+2. End with a JSON State Patch block:
+\`\`\`json
+{
+  "ops": [
+    { "op": "CREATE_COLLECTION", "collection": "houses", "display_name": "Noble Houses", "default_fields": ["seat", "lord_id"] },
+    { "op": "CREATE_RECORD", "collection": "houses", "id": "house_example", "data": { "name": "House Example", "status": "ACTIVE", "attributes": {}, "chronicle": [] } },
+    { "op": "UPDATE_RECORD", "collection": "characters", "id": "char_id", "attributes": { "conditions": "..." } },
+    { "op": "APPEND_CHRONICLE", "collection": "characters", "id": "char_id", "entry": "..." },
+    { "op": "ADD_LINKS", "links": [{ "from": "id1", "rel": "REL", "to": "id2" }] },
+    { "op": "QUEUE_DISPATCH", "arrival_date": { "year": 99, "moon": 2, "day": 1 }, "target_location_id": "loc_crossroads_spring", "title": "Raven from Gull's Roost", "message": "..." },
+    { "op": "ADVANCE_DATE", "days": 1 }
+  ]
+}
+\`\`\``;
+
+    const tokenEst = Math.round(prompt.length / 4);
+    return { pov, activeEntities, deceasedFiltered, prompt, tokenEst };
+  }
+
+  /* --------------------------------------------------------------------------
+     5. DUAL-CHANNEL PARSER & DETERMINISTIC VALIDATOR
+     -------------------------------------------------------------------------- */
+  function parseAIReply(rawText) {
+    const jsonMatch = rawText.match(/```json\s*([\s\S]*?)```/i);
+    let prose = rawText;
+    let ops = [];
+    if (jsonMatch) {
+      prose = rawText.replace(jsonMatch[0], "").trim();
+      try {
+        const parsed = JSON.parse(jsonMatch[1].trim());
+        if (Array.isArray(parsed.ops)) ops = parsed.ops;
+      } catch (e) {
+        showToast("JSON parse warning: check patch syntax.");
+      }
+    }
+
+    const validatedOps = ops.map((op, idx) => {
+      const item = {
+        idx,
+        op,
+        approved: true,
+        blocked: false,
+        warning: null,
+        badgeClass: "badge-blue",
+        badgeText: op.op || "OP",
+        summary: ""
+      };
+
+      if (op.op === "CREATE_COLLECTION") {
+        item.badgeClass = "badge-gold";
+        item.badgeText = "NEW DATABASE";
+        item.summary = `Create "${op.display_name || op.collection}" (${op.collection}) with fields: ${(op.default_fields || []).join(", ")}`;
+        if (state.collections[op.collection]) {
+          item.warning = `Collection "${op.collection}" already exists — will merge fields.`;
+        }
+      } else if (op.op === "EXTEND_SCHEMA") {
+        item.badgeClass = "badge-gold";
+        item.badgeText = "EXTEND SCHEMA";
+        item.summary = `Add fields [${(op.fields || []).join(", ")}] to ${op.collection}`;
+      } else if (op.op === "CREATE_RECORD") {
+        item.badgeClass = "badge-green";
+        item.badgeText = "CREATE";
+        const name = op.data?.name || op.id;
+        item.summary = `Add "${name}" to ${op.collection}`;
+        const collision = findFuzzyCollision(op.collection, name);
+        if (collision) {
+          item.warning = `Possible duplicate of existing record "${collision.name}" (${collision.id}).`;
+        }
+      } else if (op.op === "UPDATE_RECORD" || op.op === "APPEND_CHRONICLE") {
+        item.badgeClass = "badge-blue";
+        item.badgeText = op.op === "UPDATE_RECORD" ? "UPDATE" : "CHRONICLE";
+        const found = findRecordById(op.id);
+        const targetName = found ? found.rec.name : op.id;
+        if (found && found.colKey === "characters" && found.rec.status === "DECEASED") {
+          item.blocked = true;
+          item.approved = false;
+          item.badgeClass = "badge-red";
+          item.badgeText = "BLOCKED: DECEASED";
+          item.warning = `RESURRECTION BLOCK: "${targetName}" is DECEASED. Unchecked automatically to prevent continuity corruption.`;
+        }
+        const detail = op.op === "UPDATE_RECORD"
+          ? JSON.stringify(op.attributes || op.status || {})
+          : op.entry;
+        item.summary = `${targetName}: ${detail}`;
+      } else if (op.op === "ADD_LINKS") {
+        item.badgeClass = "badge-muted";
+        item.badgeText = "LINK";
+        item.summary = (op.links || []).map(l => `${l.from} → ${l.rel} → ${l.to}`).join("; ");
+      } else if (op.op === "QUEUE_DISPATCH") {
+        item.badgeClass = "badge-warn";
+        item.badgeText = "DISPATCH";
+        item.summary = `Queue "${op.title}" for ${op.target_location_id} arriving ${formatDate(op.arrival_date)}`;
+      } else if (op.op === "ADVANCE_DATE") {
+        item.badgeClass = "badge-gold";
+        item.badgeText = "CLOCK";
+        item.summary = `Advance calendar by +${op.days || 1} day(s)`;
+      } else {
+        item.summary = JSON.stringify(op);
+      }
+
+      return item;
+    });
+
+    return { prose, validatedOps };
+  }
+
+  function commitPatch() {
+    if (!pendingPatch) return;
+    const { prose, validatedOps } = pendingPatch;
+
+    // 1. Add prose to story log if present
+    if (prose && prose.trim()) {
+      const lines = prose.split("\n");
+      let header = `> ${formatDate(state.date)} — ${state.collections.characters.records[state.activePovId]?.name || "POV"}`;
+      let body = prose;
+      if (lines[0].trim().startsWith(">")) {
+        header = lines[0].trim();
+        body = lines.slice(1).join("\n").trim();
+      }
+      state.storyLog.push({ id: "sc_" + Date.now(), type: "scene", header, prose: body });
+    }
+
+    // 2. Apply approved ops
+    let appliedCount = 0;
+    for (const item of validatedOps) {
+      if (!item.approved) continue;
+      const op = item.op;
+      appliedCount++;
+
+      if (op.op === "CREATE_COLLECTION") {
+        if (!state.collections[op.collection]) {
+          state.collections[op.collection] = {
+            key: op.collection,
+            display_name: op.display_name || op.collection,
+            default_fields: op.default_fields || [],
+            records: {}
+          };
+        }
+      } else if (op.op === "EXTEND_SCHEMA") {
+        const col = state.collections[op.collection];
+        if (col && Array.isArray(op.fields)) {
+          for (const f of op.fields) {
+            if (!col.default_fields.includes(f)) col.default_fields.push(f);
+          }
+        }
+      } else if (op.op === "CREATE_RECORD") {
+        if (!state.collections[op.collection]) {
+          state.collections[op.collection] = {
+            key: op.collection, display_name: op.collection, default_fields: [], records: {}
+          };
+        }
+        const id = op.id || `${op.collection}_${Date.now()}`;
+        const d = op.data || {};
+        state.collections[op.collection].records[id] = {
+          id,
+          name: d.name || id,
+          status: d.status || "ACTIVE",
+          birth: d.birth || undefined,
+          location_id: d.location_id || undefined,
+          attributes: d.attributes || {},
+          chronicle: Array.isArray(d.chronicle) ? d.chronicle : []
+        };
+      } else if (op.op === "UPDATE_RECORD") {
+        const found = findRecordById(op.id);
+        if (found) {
+          if (op.status) found.rec.status = op.status;
+          if (op.location_id) found.rec.location_id = op.location_id;
+          if (op.attributes) {
+            found.rec.attributes = Object.assign(found.rec.attributes || {}, op.attributes);
+          }
+        }
+      } else if (op.op === "APPEND_CHRONICLE") {
+        const found = findRecordById(op.id);
+        if (found && op.entry) {
+          found.rec.chronicle = found.rec.chronicle || [];
+          found.rec.chronicle.push(op.entry);
+        }
+      } else if (op.op === "ADD_LINKS" && Array.isArray(op.links)) {
+        for (const l of op.links) {
+          const exists = state.links.some(x => x.from === l.from && x.rel === l.rel && x.to === l.to);
+          if (!exists) state.links.push(l);
+        }
+      } else if (op.op === "QUEUE_DISPATCH") {
+        state.dispatches.push({
+          id: "disp_" + Date.now() + Math.random().toString(36).slice(2, 6),
+          arrival_date: op.arrival_date || state.date,
+          target_location_id: op.target_location_id,
+          title: op.title || "Incoming Dispatch",
+          message: op.message || "",
+          read: false
+        });
+      } else if (op.op === "ADVANCE_DATE") {
+        advanceDateByDays(Number(op.days) || 1);
+      }
+    }
+
+    pendingPatch = null;
+    closeModal("modal-patch");
+    saveState();
+    renderAll();
+    showToast(`Committed turn (${appliedCount} ledger updates).`);
+  }
+
+  /* --------------------------------------------------------------------------
+     6. SECTION VII ACTUARIAL & ROLLS ENGINE
+     -------------------------------------------------------------------------- */
+  function getSectionVIIHazard(age) {
+    if (age >= 80) return 65;
+    if (age >= 75) return 40;
+    if (age >= 70) return 22;
+    if (age >= 65) return 10;
+    if (age >= 60) return 4;
+    return 1; // 50-59
+  }
+
+  function getVerifiedRollSummary() {
+    const lines = [];
+    if (rollMode === "mortality") {
+      const elders = Object.values(state.collections.characters.records)
+        .filter(c => c.status === "ALIVE" && (computeAge(c) || 0) >= 50);
+      for (const c of elders) {
+        const age = computeAge(c);
+        const entry = mortalityRolls[c.id] || { mod: 0, roll: "" };
+        if (entry.roll !== "") {
+          const thresh = Math.max(1, getSectionVIIHazard(age) + Number(entry.mod || 0));
+          const verdict = Number(entry.roll) <= thresh ? "FAILED (MORTAL CRISIS)" : "SURVIVED";
+          lines.push(`- ${c.name} (${age}): Roll ${entry.roll} vs <=${thresh}% -> ${verdict}`);
+        }
+      }
+    } else {
+      for (const r of customRolls) {
+        if (r.roll !== "") {
+          const verdict = Number(r.roll) <= Number(r.failMax) ? "FAILED / HIT" : "PASSED / CLEAR";
+          lines.push(`- ${r.label}: Roll ${r.roll} vs <=${r.failMax}% -> ${verdict}`);
+        }
+      }
+    }
+    return lines;
+  }
+
+  /* --------------------------------------------------------------------------
+     7. RENDER FUNCTIONS
+     -------------------------------------------------------------------------- */
+  function renderTopBar() {
+    document.getElementById("top-date").textContent = formatDate(state.date);
+    const pov = state.collections.characters.records[state.activePovId];
+    if (pov) {
+      document.getElementById("top-pov-label").textContent = `${pov.name} (${computeAge(pov)})`;
+    }
+  }
+
+  function renderPlayTab() {
+    // Fog of war dispatches
+    const pov = state.collections.characters.records[state.activePovId];
+    const locId = pov ? pov.location_id : null;
+    const nowNum = dateToNum(state.date);
+    const arrived = state.dispatches.filter(d => !d.read && d.target_location_id === locId && dateToNum(d.arrival_date) <= nowNum);
+
+    const slot = document.getElementById("dispatch-banner-slot");
+    if (arrived.length > 0) {
+      const d = arrived[0];
+      slot.innerHTML = `<div class="dispatch-banner" id="btn-read-dispatch">
+        <div><strong>🦅 RAVEN / RIDER ARRIVED: ${escapeHtml(d.title)}</strong><div class="muted" style="font-size:12px;">Tap to open diegetic dispatch</div></div>
+        <span class="badge badge-gold">Open</span>
+      </div>`;
+      document.getElementById("btn-read-dispatch").onclick = () => {
+        d.read = true;
+        state.storyLog.push({
+          id: "disp_log_" + Date.now(),
+          type: "scene",
+          header: `> ${formatDate(state.date)} — Incoming Dispatch (${d.title})`,
+          prose: d.message
+        });
+        saveState();
+        renderPlayTab();
+        showToast("Dispatch delivered into story stream.");
+      };
+    } else {
+      slot.innerHTML = "";
+    }
+
+    // Story stream
+    const stream = document.getElementById("story-stream");
+    stream.innerHTML = state.storyLog.map(item => {
+      if (item.type === "player") {
+        return `<div class="player-echo"><strong>You:</strong> ${escapeHtml(item.text)}</div>`;
+      }
+      const paras = (item.prose || "").split(/\n+/).map(p => `<p>${escapeHtml(p)}</p>`).join("");
+      return `<article class="scene-block">
+        <div class="scene-header">${escapeHtml(item.header)}</div>
+        <div class="scene-prose">${paras}</div>
+      </article>`;
+    }).join("");
+    stream.scrollTop = stream.scrollHeight;
+
+    // Composer actions based on mode
+    const actions = document.getElementById("composer-actions");
+    if (settings.aiMode === "gemini") {
+      actions.innerHTML = `
+        <button class="btn btn-day" id="btn-plus-day">+1d</button>
+        <button class="btn btn-primary" id="btn-send-gemini">Send Turn (Gemini)</button>
+        <button class="btn" id="btn-open-import" style="flex:0 0 auto;">Paste</button>
+      `;
+      document.getElementById("btn-send-gemini").onclick = handleDirectGeminiTurn;
+    } else {
+      actions.innerHTML = `
+        <button class="btn btn-day" id="btn-plus-day">+1d</button>
+        <button class="btn btn-primary" id="btn-copy-prompt">Copy Turn Prompt</button>
+        <button class="btn" id="btn-open-import">Import Reply</button>
+      `;
+      document.getElementById("btn-copy-prompt").onclick = () => {
+        const cmd = document.getElementById("player-command").value.trim();
+        if (cmd) {
+          state.storyLog.push({ id: "pl_" + Date.now(), type: "player", text: cmd });
+          saveState();
+          renderPlayTab();
+        }
+        const compiled = compileSceneContext(cmd);
+        copyToClipboard(compiled.prompt);
+      };
+    }
+
+    document.getElementById("btn-plus-day").onclick = () => {
+      advanceDateByDays(1);
+      saveState();
+      renderAll();
+      showToast(`Date advanced to ${formatDate(state.date)}`);
+    };
+    document.getElementById("btn-open-import").onclick = () => openModal("modal-import");
+  }
+
+  function renderSceneTab() {
+    const cmd = document.getElementById("player-command").value.trim();
+    const compiled = compileSceneContext(cmd);
+    document.getElementById("scene-token-est").textContent = `~${compiled.tokenEst.toLocaleString()} tokens`;
+    document.getElementById("scene-active-count").textContent = `${compiled.activeEntities.size} Active Records`;
+    document.getElementById("scene-dead-filtered").textContent = `${compiled.deceasedFiltered} Deceased Filtered`;
+    document.getElementById("scene-rolls-badge").style.display = lockRollsToPrompt ? "inline-flex" : "none";
+
+    const chips = document.getElementById("scene-entity-chips");
+    chips.innerHTML = Array.from(compiled.activeEntities.values()).map(({ colKey, rec }) => {
+      const age = colKey === "characters" ? ` (${computeAge(rec)})` : "";
+      return `<button class="entity-chip" data-col="${colKey}" data-id="${rec.id}">
+        <span class="col-tag">${escapeHtml(colKey)}</span>
+        <span>${escapeHtml(rec.name)}${age}</span>
+      </button>`;
+    }).join("");
+
+    chips.querySelectorAll(".entity-chip").forEach(btn => {
+      btn.onclick = () => {
+        activeCollectionKey = btn.dataset.col;
+        switchTab("ledger");
+        openRecordModal(btn.dataset.col, btn.dataset.id);
+      };
+    });
+
+    document.getElementById("prompt-preview-text").textContent = compiled.prompt;
+  }
+
+  function renderLedgerTab() {
+    if (!state.collections[activeCollectionKey]) {
+      activeCollectionKey = Object.keys(state.collections)[0];
+    }
+
+    // Collection pills
+    const pills = document.getElementById("collection-pills");
+    pills.innerHTML = Object.values(state.collections).map(col => {
+      const count = Object.keys(col.records).length;
+      return `<button class="col-pill ${col.key === activeCollectionKey ? "active" : ""}" data-col="${col.key}">
+        <span>${escapeHtml(col.display_name)}</span>
+        <span class="count">${count}</span>
+      </button>`;
+    }).join("") + `<button class="col-pill" id="btn-open-new-db" style="border-style:dashed;color:var(--accent);">+ New DB</button>`;
+
+    pills.querySelectorAll(".col-pill[data-col]").forEach(b => {
+      b.onclick = () => {
+        activeCollectionKey = b.dataset.col;
+        renderLedgerTab();
+      };
+    });
+    document.getElementById("btn-open-new-db").onclick = () => openModal("modal-new-db");
+
+    // Records
+    const q = (document.getElementById("ledger-search").value || "").toLowerCase();
+    const col = state.collections[activeCollectionKey];
+    const records = Object.values(col.records).filter(r =>
+      r.name.toLowerCase().includes(q) || JSON.stringify(r.attributes || {}).toLowerCase().includes(q)
+    );
+
+    const container = document.getElementById("ledger-cards");
+    if (records.length === 0) {
+      container.innerHTML = `<div class="card muted">No matching records in ${escapeHtml(col.display_name)}.</div>`;
+      return;
+    }
+
+    container.innerHTML = records.map(rec => {
+      const age = activeCollectionKey === "characters" ? computeAge(rec) : null;
+      const statusBadge = rec.status === "DECEASED"
+        ? `<span class="badge badge-red">DECEASED</span>`
+        : `<span class="badge badge-green">${escapeHtml(rec.status)}</span>`;
+
+      const locName = rec.location_id ? (findRecordById(rec.location_id)?.rec.name || rec.location_id) : null;
+      const attrsHtml = Object.entries(rec.attributes || {}).map(([k, v]) => `
+        <div class="attr-row">
+          <span class="attr-key">${escapeHtml(k)}</span>
+          <span class="attr-val">${escapeHtml(v)}</span>
+        </div>`).join("");
+
+      const rels = state.links.filter(l => l.from === rec.id || l.to === rec.id).map(l => {
+        const otherId = l.from === rec.id ? l.to : l.from;
+        const other = findRecordById(otherId)?.rec.name || otherId;
+        return `<span class="badge badge-muted">${escapeHtml(l.rel)}: ${escapeHtml(other)}</span>`;
+      }).join(" ");
+
+      const chronHtml = (rec.chronicle && rec.chronicle.length)
+        ? `<ul class="chronicle-list">${rec.chronicle.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>`
+        : "";
+
+      return `<div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">${escapeHtml(rec.name)}${age !== null ? ` <span class="mono" style="color:var(--accent);">(${age})</span>` : ""}</h3>
+            ${locName ? `<div class="muted" style="font-size:12px;">📍 ${escapeHtml(locName)}</div>` : ""}
+          </div>
+          <div class="row">
+            ${statusBadge}
+            <button class="btn btn-sm" data-edit="${rec.id}">Edit</button>
+          </div>
+        </div>
+        ${attrsHtml ? `<div class="attr-grid">${attrsHtml}</div>` : ""}
+        ${rels ? `<div class="row-wrap" style="margin-top:8px;">${rels}</div>` : ""}
+        ${chronHtml}
+      </div>`;
+    }).join("");
+
+    container.querySelectorAll("button[data-edit]").forEach(b => {
+      b.onclick = () => openRecordModal(activeCollectionKey, b.dataset.edit);
+    });
+  }
+
+  function renderRollsTab() {
+    document.getElementById("btn-preset-mortality").classList.toggle("btn-primary", rollMode === "mortality");
+    document.getElementById("btn-preset-custom").classList.toggle("btn-primary", rollMode === "custom");
+    document.getElementById("btn-add-custom-roll").style.display = rollMode === "custom" ? "inline-flex" : "none";
+    document.getElementById("btn-lock-rolls").textContent = `Lock to Prompt: ${lockRollsToPrompt ? "ON" : "OFF"}`;
+
+    const list = document.getElementById("rolls-list");
+
+    if (rollMode === "mortality") {
+      const elders = Object.values(state.collections.characters.records)
+        .filter(c => c.status === "ALIVE" && (computeAge(c) || 0) >= 50)
+        .sort((a, b) => computeAge(b) - computeAge(a));
+
+      if (!elders.length) {
+        list.innerHTML = `<div class="card muted">No living characters aged 50+ found.</div>`;
+        return;
+      }
+
+      list.innerHTML = elders.map(c => {
+        const age = computeAge(c);
+        const base = getSectionVIIHazard(age);
+        const entry = mortalityRolls[c.id] || { mod: 0, roll: "" };
+        const thresh = Math.max(1, base + Number(entry.mod || 0));
+        let verdict = `<span class="badge badge-muted">Pending</span>`;
+        if (entry.roll !== "") {
+          verdict = Number(entry.roll) <= thresh
+            ? `<span class="badge badge-red">FAILED (&le;${thresh}%)</span>`
+            : `<span class="badge badge-green">SURVIVED</span>`;
+        }
+        return `<div class="roll-row">
+          <div class="row" style="justify-content:space-between;">
+            <strong>${escapeHtml(c.name)} (${age})</strong>
+            ${verdict}
+          </div>
+          <div class="roll-controls">
+            <span class="mono muted" style="font-size:12px;">Base ${base}% + Mod:</span>
+            <input type="number" data-m-mod="${c.id}" value="${entry.mod}" placeholder="Mod" />
+            <input type="number" data-m-roll="${c.id}" value="${entry.roll}" min="1" max="100" placeholder="1d100" />
+          </div>
+        </div>`;
+      }).join("");
+
+      list.querySelectorAll("input[data-m-mod]").forEach(inp => {
+        inp.onchange = () => {
+          const id = inp.dataset.mMod;
+          mortalityRolls[id] = mortalityRolls[id] || { mod: 0, roll: "" };
+          mortalityRolls[id].mod = Number(inp.value) || 0;
+          renderRollsTab();
+          renderSceneTab();
+        };
+      });
+      list.querySelectorAll("input[data-m-roll]").forEach(inp => {
+        inp.onchange = () => {
+          const id = inp.dataset.mRoll;
+          mortalityRolls[id] = mortalityRolls[id] || { mod: 0, roll: "" };
+          mortalityRolls[id].roll = inp.value;
+          renderRollsTab();
+          renderSceneTab();
+        };
+      });
+    } else {
+      list.innerHTML = customRolls.map(r => {
+        let verdict = `<span class="badge badge-muted">Pending</span>`;
+        if (r.roll !== "") {
+          verdict = Number(r.roll) <= Number(r.failMax)
+            ? `<span class="badge badge-red">FAILED / HIT</span>`
+            : `<span class="badge badge-green">PASSED</span>`;
+        }
+        return `<div class="roll-row">
+          <div class="row" style="justify-content:space-between;">
+            <input type="text" data-c-label="${r.id}" value="${escapeHtml(r.label)}" style="padding:6px 8px;font-size:13px;" />
+            ${verdict}
+          </div>
+          <div class="roll-controls">
+            <span class="mono muted" style="font-size:12px;">Fail &le; %:</span>
+            <input type="number" data-c-fail="${r.id}" value="${r.failMax}" min="1" max="99" />
+            <input type="number" data-c-roll="${r.id}" value="${r.roll}" min="1" max="100" placeholder="1d100" />
+          </div>
+        </div>`;
+      }).join("");
+
+      list.querySelectorAll("input[data-c-label]").forEach(inp => {
+        inp.onchange = () => { const r = customRolls.find(x => x.id === inp.dataset.cLabel); if (r) r.label = inp.value; };
+      });
+      list.querySelectorAll("input[data-c-fail]").forEach(inp => {
+        inp.onchange = () => { const r = customRolls.find(x => x.id === inp.dataset.cFail); if (r) r.failMax = Number(inp.value) || 10; renderRollsTab(); };
+      });
+      list.querySelectorAll("input[data-c-roll]").forEach(inp => {
+        inp.onchange = () => { const r = customRolls.find(x => x.id === inp.dataset.cRoll); if (r) r.roll = inp.value; renderRollsTab(); renderSceneTab(); };
+      });
+    }
+  }
+
+  function renderAll() {
+    renderTopBar();
+    renderPlayTab();
+    renderSceneTab();
+    renderLedgerTab();
+    renderRollsTab();
+  }
+
+  /* --------------------------------------------------------------------------
+     8. DIRECT GEMINI API CALL
+     -------------------------------------------------------------------------- */
+  async function handleDirectGeminiTurn() {
+    if (!settings.apiKey) {
+      showToast("Add your Gemini API key in Settings first.");
+      openModal("modal-settings");
+      return;
+    }
+    const cmd = document.getElementById("player-command").value.trim();
+    if (cmd) {
+      state.storyLog.push({ id: "pl_" + Date.now(), type: "player", text: cmd });
+      document.getElementById("player-command").value = "";
+      saveState();
+      renderPlayTab();
+    }
+    const compiled = compileSceneContext(cmd);
+    const btn = document.getElementById("btn-send-gemini");
+    btn.disabled = true;
+    btn.textContent = "Consulting Maester...";
+
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(settings.apiModel)}:generateContent?key=${encodeURIComponent(settings.apiKey)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: compiled.prompt }] }] })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || "API Error");
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      openPatchReview(text);
+    } catch (err) {
+      showToast("API Error: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Send Turn (Gemini)";
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     9. MODALS & INTERACTION HANDLERS
+     -------------------------------------------------------------------------- */
+  function openModal(id) { document.getElementById(id).classList.add("open"); }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+  function switchTab(tabName) {
+    document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+    document.getElementById("tab-" + tabName).classList.add("active");
+    document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add("active");
+    if (tabName === "scene") renderSceneTab();
+    if (tabName === "ledger") renderLedgerTab();
+    if (tabName === "rolls") renderRollsTab();
+  }
+
+  function openPatchReview(rawText) {
+    pendingPatch = parseAIReply(rawText);
+    document.getElementById("patch-prose-preview").textContent = pendingPatch.prose || "(No narrative prose detected)";
+    const opsList = document.getElementById("patch-ops-list");
+    if (!pendingPatch.validatedOps.length) {
+      opsList.innerHTML = `<div class="card muted">No JSON ledger operations found. Committing will append the prose only.</div>`;
+    } else {
+      opsList.innerHTML = pendingPatch.validatedOps.map((item, i) => `
+        <label class="patch-card ${item.blocked ? "blocked" : (item.warning ? "warning" : "")}">
+          <input type="checkbox" data-op-idx="${i}" ${item.approved ? "checked" : ""} />
+          <div style="flex:1;min-width:0;">
+            <div class="row-wrap" style="margin-bottom:4px;">
+              <span class="badge ${item.badgeClass}">${escapeHtml(item.badgeText)}</span>
+            </div>
+            <div style="font-size:13px;word-break:break-word;">${escapeHtml(item.summary)}</div>
+            ${item.warning ? `<div style="font-size:12px;color:var(--danger);margin-top:4px;font-weight:600;">⚠ ${escapeHtml(item.warning)}</div>` : ""}
+          </div>
+        </label>`).join("");
+
+      opsList.querySelectorAll("input[data-op-idx]").forEach(cb => {
+        cb.onchange = () => {
+          pendingPatch.validatedOps[Number(cb.dataset.opIdx)].approved = cb.checked;
+        };
+      });
+    }
+    closeModal("modal-import");
+    openModal("modal-patch");
+  }
+
+  function openRecordModal(colKey, recId) {
+    const isChar = colKey === "characters";
+    document.getElementById("rec-birth-wrap").style.display = isChar ? "block" : "none";
+    document.getElementById("rec-loc-wrap").style.display = isChar ? "block" : "none";
+
+    const locSelect = document.getElementById("rec-location");
+    locSelect.innerHTML = Object.values(state.collections.locations.records)
+      .map(l => `<option value="${l.id}">${escapeHtml(l.name)}</option>`).join("");
+
+    if (recId) {
+      const rec = state.collections[colKey].records[recId];
+      document.getElementById("record-modal-title").textContent = `Edit ${rec.name}`;
+      document.getElementById("rec-edit-id").value = recId;
+      document.getElementById("rec-name").value = rec.name;
+      document.getElementById("rec-status").value = rec.status;
+      document.getElementById("rec-birth-year").value = rec.birth?.year ?? "";
+      if (rec.location_id) locSelect.value = rec.location_id;
+      document.getElementById("rec-attrs").value = Object.entries(rec.attributes || {}).map(([k, v]) => `${k}: ${v}`).join("\n");
+    } else {
+      document.getElementById("record-modal-title").textContent = `New Record in ${state.collections[colKey].display_name}`;
+      document.getElementById("rec-edit-id").value = "";
+      document.getElementById("rec-name").value = "";
+      document.getElementById("rec-status").value = isChar ? "ALIVE" : "ACTIVE";
+      document.getElementById("rec-birth-year").value = "";
+      const fields = state.collections[colKey].default_fields || [];
+      document.getElementById("rec-attrs").value = fields.map(f => `${f}: `).join("\n");
+    }
+    document.getElementById("rec-chronicle-add").value = "";
+    openModal("modal-record");
+  }
+
+  function showConfirm(title, msg, onConfirm) {
+    document.getElementById("confirm-title").textContent = title;
+    document.getElementById("confirm-msg").textContent = msg;
+    openModal("modal-confirm");
+    document.getElementById("btn-confirm-cancel").onclick = () => closeModal("modal-confirm");
+    document.getElementById("btn-confirm-ok").onclick = () => {
+      closeModal("modal-confirm");
+      onConfirm();
+    };
+  }
+
+  function buildMarkdownAudit() {
+    let md = `# House Pryor Campaign Audit — ${formatDate(state.date)}\n\n`;
+    for (const col of Object.values(state.collections)) {
+      md += `## ${col.display_name}\n`;
+      for (const rec of Object.values(col.records)) {
+        const age = col.key === "characters" ? ` (${computeAge(rec)})` : "";
+        md += `- **${rec.name}${age}** [${rec.status}]`;
+        const attrs = Object.entries(rec.attributes || {}).map(([k, v]) => `${k}: ${v}`).join("; ");
+        if (attrs) md += ` — ${attrs}`;
+        md += "\n";
+      }
+      md += "\n";
+    }
+    return md;
+  }
+
+  function downloadOrShareFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const file = new File([blob], filename, { type: mime });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: filename }).catch(() => triggerDownload(blob, filename));
+    } else {
+      triggerDownload(blob, filename);
+    }
+  }
+
+  function triggerDownload(blob, filename) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    showToast(`Exported ${filename}`);
+  }
+
+  /* --------------------------------------------------------------------------
+     10. BOOTSTRAP & EVENT WIRING
+     -------------------------------------------------------------------------- */
+  async function init() {
+    loadSettings();
+    state = await loadState();
+
+    // Bottom navigation
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    // Close modals
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.onclick = () => closeModal(btn.dataset.close);
+    });
+
+    // POV switcher
+    document.getElementById("btn-pov-switch").onclick = () => {
+      const povs = Object.values(state.collections.characters.records).filter(c => c.pov && c.status === "ALIVE");
+      const list = document.getElementById("pov-list");
+      list.innerHTML = povs.map(c => {
+        const loc = findRecordById(c.location_id)?.rec.name || "";
+        return `<button class="btn btn-block ${c.id === state.activePovId ? "btn-primary" : ""}" data-pov="${c.id}" style="margin-bottom:8px;justify-content:space-between;">
+          <span>${escapeHtml(c.name)} (${computeAge(c)})</span>
+          <span style="font-size:12px;opacity:0.8;">${escapeHtml(loc)}</span>
+        </button>`;
+      }).join("");
+      list.querySelectorAll("button[data-pov]").forEach(b => {
+        b.onclick = () => {
+          state.activePovId = b.dataset.pov;
+          saveState();
+          closeModal("modal-pov");
+          renderAll();
+          showToast("POV switched — Scene Compiler updated.");
+        };
+      });
+      openModal("modal-pov");
+    };
+
+    // Scene raw prompt toggle
+    document.getElementById("btn-toggle-prompt").onclick = () => {
+      const wrap = document.getElementById("prompt-preview-wrap");
+      const open = wrap.style.display === "none";
+      wrap.style.display = open ? "block" : "none";
+      document.getElementById("btn-toggle-prompt").textContent = open ? "Hide Raw" : "Show Raw";
+    };
+
+    // Coin converter (1 ss = 8 cs)
+    function updateCoin() {
+      const ss = Number(document.getElementById("coin-ss").value) || 0;
+      const cs = Number(document.getElementById("coin-cs").value) || 0;
+      const totalCs = ss * 8 + cs;
+      const normSs = Math.floor(totalCs / 8);
+      const normCs = (totalCs - normSs * 8).toFixed(2);
+      document.getElementById("coin-result").textContent = `${normSs.toLocaleString()} ss, ${normCs} cs`;
+    }
+    document.getElementById("coin-ss").oninput = updateCoin;
+    document.getElementById("coin-cs").oninput = updateCoin;
+    document.getElementById("btn-coin-norm").onclick = () => {
+      const ss = Number(document.getElementById("coin-ss").value) || 0;
+      const cs = Number(document.getElementById("coin-cs").value) || 0;
+      const totalCs = ss * 8 + cs;
+      document.getElementById("coin-ss").value = Math.floor(totalCs / 8);
+      document.getElementById("coin-cs").value = (totalCs % 8).toFixed(2);
+      updateCoin();
+    };
+
+    // Ledger search & add
+    document.getElementById("ledger-search").oninput = renderLedgerTab;
+    document.getElementById("btn-add-record").onclick = () => openRecordModal(activeCollectionKey, null);
+
+    // Save New Database
+    document.getElementById("btn-save-new-db").onclick = () => {
+      const key = document.getElementById("new-db-key").value.trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
+      const name = document.getElementById("new-db-name").value.trim();
+      const fields = document.getElementById("new-db-fields").value.split(",").map(s => s.trim()).filter(Boolean);
+      if (!key || !name) return showToast("Enter a key and display name.");
+      state.collections[key] = { key, display_name: name, default_fields: fields, records: {} };
+      activeCollectionKey = key;
+      saveState();
+      closeModal("modal-new-db");
+      renderLedgerTab();
+      showToast(`Created database "${name}".`);
+    };
+
+    // Save Record
+    document.getElementById("btn-save-record").onclick = () => {
+      const editId = document.getElementById("rec-edit-id").value;
+      const name = document.getElementById("rec-name").value.trim();
+      if (!name) return showToast("Name is required.");
+      const status = document.getElementById("rec-status").value;
+      const attrs = {};
+      document.getElementById("rec-attrs").value.split("\n").forEach(line => {
+        const idx = line.indexOf(":");
+        if (idx > 0) attrs[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+      });
+      const col = state.collections[activeCollectionKey];
+      const id = editId || `${activeCollectionKey}_${Date.now()}`;
+      const existing = col.records[id] || { id, chronicle: [] };
+      existing.name = name;
+      existing.status = status;
+      existing.attributes = attrs;
+      if (activeCollectionKey === "characters") {
+        const by = Number(document.getElementById("rec-birth-year").value);
+        if (by) existing.birth = { year: by, moon: 1, day: 1 };
+        existing.location_id = document.getElementById("rec-location").value;
+      }
+      const addChron = document.getElementById("rec-chronicle-add").value.trim();
+      if (addChron) existing.chronicle.push(addChron);
+      col.records[id] = existing;
+      saveState();
+      closeModal("modal-record");
+      renderAll();
+      showToast("Record saved.");
+    };
+
+    // Demo Dynamic Patch button
+    document.getElementById("btn-load-demo-patch").onclick = () => {
+      document.getElementById("import-raw-text").value = `> 30th Day, 1st Moon, 99 AC — Harwin of the Barrow-Cross
+A mud-splashed outrider in Claw Isle's red-and-white wool dismounted inside the forecourt, handing Harwin of the Barrow-Cross (24) a wax-sealed waybill before Hobbard Red-Beard (33) led his lathered gelding to the warm stalls. Word had crossed the bay that young Lord Crispian Celtigar had opened Claw Isle's strongbox to lay down two patrol cutters and hire forty mainland men-at-arms, ensuring the winter turnpikes stayed clear for honest trade.
+
+\`\`\`json
+{
+  "ops": [
+    {
+      "op": "CREATE_COLLECTION",
+      "collection": "houses",
+      "display_name": "Noble Houses",
+      "default_fields": ["seat", "lord", "harbor_policy", "active_projects"]
+    },
+    {
+      "op": "CREATE_RECORD",
+      "collection": "houses",
+      "id": "house_celtigar",
+      "data": {
+        "name": "House Celtigar of Claw Isle",
+        "status": "ACTIVE",
+        "attributes": {
+          "seat": "Claw Isle",
+          "lord": "Lord Crispian Celtigar",
+          "harbor_policy": "Chains open to House Pryor; no raised tolls",
+          "active_projects": "2x 30-oared patrol cutters; +40 mainland men-at-arms"
+        },
+        "chronicle": ["99 AC, 1st Moon: Opened Claw Isle treasury for cutters and mainland piers."]
+      }
+    },
+    {
+      "op": "UPDATE_RECORD",
+      "collection": "characters",
+      "id": "char_harwin",
+      "attributes": { "last_dispatch": "Received Claw Isle trade waybill" }
+    },
+    {
+      "op": "ADD_LINKS",
+      "links": [{ "from": "char_harwin", "rel": "TRADES_WITH", "to": "house_celtigar" }]
+    },
+    {
+      "op": "QUEUE_DISPATCH",
+      "arrival_date": { "year": 99, "moon": 1, "day": 30 },
+      "target_location_id": "loc_crossroads_spring",
+      "title": "Raven from Gull's Roost",
+      "message": "Provost-General Ser Steffon Pryor (56) confirms the Lowford turnpike is ice-free for spring timber wains."
+    },
+    {
+      "op": "UPDATE_RECORD",
+      "collection": "characters",
+      "id": "char_alan_elder",
+      "attributes": { "conditions": "Hallucinated active council attendance" }
+    }
+  ]
+}
+\`\`\``;
+      showToast("Demo patch loaded — tap Parse & Review!");
+    };
+
+    document.getElementById("btn-parse-reply").onclick = () => {
+      const raw = document.getElementById("import-raw-text").value.trim();
+      if (!raw) return showToast("Paste an AI reply first.");
+      openPatchReview(raw);
+    };
+    document.getElementById("btn-commit-patch").onclick = commitPatch;
+
+    // Rolls tab buttons
+    document.getElementById("btn-preset-mortality").onclick = () => { rollMode = "mortality"; renderRollsTab(); };
+    document.getElementById("btn-preset-custom").onclick = () => { rollMode = "custom"; renderRollsTab(); };
+    document.getElementById("btn-lock-rolls").onclick = () => {
+      lockRollsToPrompt = !lockRollsToPrompt;
+      renderRollsTab();
+      renderSceneTab();
+      showToast(lockRollsToPrompt ? "Rolls locked into next prompt." : "Rolls unlocked.");
+    };
+    document.getElementById("btn-roll-all").onclick = () => {
+      if (rollMode === "mortality") {
+        Object.values(state.collections.characters.records)
+          .filter(c => c.status === "ALIVE" && (computeAge(c) || 0) >= 50)
+          .forEach(c => {
+            mortalityRolls[c.id] = mortalityRolls[c.id] || { mod: 0, roll: "" };
+            mortalityRolls[c.id].roll = Math.floor(Math.random() * 100) + 1;
+          });
+      } else {
+        customRolls.forEach(r => { r.roll = Math.floor(Math.random() * 100) + 1; });
+      }
+      renderRollsTab();
+      renderSceneTab();
+    };
+    document.getElementById("btn-clear-rolls").onclick = () => {
+      if (rollMode === "mortality") mortalityRolls = {};
+      else customRolls.forEach(r => { r.roll = ""; });
+      renderRollsTab();
+      renderSceneTab();
+    };
+    document.getElementById("btn-add-custom-roll").onclick = () => {
+      customRolls.push({ id: "cr_" + Date.now(), label: "New Combat / Childbed Check", failMax: 10, roll: "" });
+      renderRollsTab();
+    };
+
+    // Settings modal
+    document.getElementById("btn-settings").onclick = () => {
+      document.getElementById("set-ai-mode").value = settings.aiMode;
+      document.getElementById("set-api-key").value = settings.apiKey;
+      document.getElementById("set-api-model").value = settings.apiModel;
+      document.getElementById("set-codex-rules").value = settings.codex;
+      document.getElementById("gemini-settings-box").style.display = settings.aiMode === "gemini" ? "block" : "none";
+      openModal("modal-settings");
+    };
+    document.getElementById("set-ai-mode").onchange = (e) => {
+      document.getElementById("gemini-settings-box").style.display = e.target.value === "gemini" ? "block" : "none";
+    };
+    document.getElementById("btn-toggle-theme").onclick = () => {
+      settings.theme = settings.theme === "dark" ? "light" : "dark";
+      saveSettings();
+    };
+    document.getElementById("btn-save-settings").onclick = () => {
+      settings.aiMode = document.getElementById("set-ai-mode").value;
+      settings.apiKey = document.getElementById("set-api-key").value.trim();
+      settings.apiModel = document.getElementById("set-api-model").value;
+      settings.codex = document.getElementById("set-codex-rules").value;
+      saveSettings();
+      closeModal("modal-settings");
+      renderPlayTab();
+      renderSceneTab();
+      showToast("Settings saved.");
+    };
+
+    // Backup & Reset
+    document.getElementById("btn-export-json").onclick = () => {
+      downloadOrShareFile(`house-pryor-${state.date.year}ac.json`, JSON.stringify(state, null, 2), "application/json");
+    };
+    document.getElementById("btn-import-json-trigger").onclick = () => document.getElementById("import-json-file").click();
+    document.getElementById("import-json-file").onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.collections) throw new Error("Invalid save file");
+          state = parsed;
+          saveState();
+          renderAll();
+          closeModal("modal-settings");
+          showToast("Campaign save imported!");
+        } catch (err) {
+          showToast("Import failed: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    };
+    document.getElementById("btn-export-md").onclick = () => {
+      downloadOrShareFile(`house-pryor-audit-${state.date.year}ac.md`, buildMarkdownAudit(), "text/markdown");
+    };
+    document.getElementById("btn-reset-ask").onclick = () => {
+      showConfirm("Reset to 99 AC Baseline?", "This will overwrite your current local campaign state with the fresh 99 AC baseline.", () => {
+        state = createBaselineState();
+        saveState();
+        closeModal("modal-settings");
+        renderAll();
+        showToast("Campaign reset to 99 AC baseline.");
+      });
+    };
+
+    renderAll();
+  }
+
+  window.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
+```
